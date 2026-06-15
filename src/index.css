@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FAF7F2;
+  }
+  body {
+    @apply font-serif text-ink antialiased;
+    font-feature-settings: "ss01", "kern", "liga";
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(26, 26, 26, 0.04) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+  ::selection {
+    background-color: #1A1A1A;
+    color: #FAF7F2;
+  }
+  input, textarea, select {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* Section label — small caps mono used as eyebrow above headings */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-marg text-ink-soft;
+  }
+
+  /* Primary action: solid ink */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 font-mono text-[12px] uppercase tracking-marg
+           bg-ink text-cream-100 border border-ink
+           transition-all duration-150
+           hover:bg-cream-100 hover:text-ink hover:shadow-[3px_3px_0_0_#1A1A1A]
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-ink disabled:hover:text-cream-100 disabled:hover:shadow-none;
+  }
+
+  /* Secondary action: outlined */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-5 py-2.5 font-mono text-[12px] uppercase tracking-marg
+           bg-transparent text-ink border border-ink/30
+           transition-all duration-150
+           hover:border-ink hover:bg-ink/[0.03]
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* Form input — clean bordered box on cream */
+  .field {
+    @apply w-full bg-cream-50 border border-cream-300 px-4 py-3
+           text-ink placeholder:text-ink-faint
+           focus:outline-none focus:border-ink focus:bg-cream-100
+           transition-colors;
+  }
+
+  /* Surface: a card sitting on the page */
+  .surface {
+    @apply bg-cream-50 border border-cream-300;
+  }
+
+  /* Manuscript divider — thin double line */
+  .divider {
+    border-top: 1px solid #E8E1D5;
+    border-bottom: 1px solid #E8E1D5;
+    height: 4px;
+  }
+}
+
+/* Smooth fade-in for page content */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: fadeUp 400ms ease-out both;
+}
